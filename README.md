@@ -1,4 +1,4 @@
-# 🎄 Amigo Invisible
+# 🎄 Monarchs, Secret Santa 2026
 
 Web para descubrir tu temática de color para el regalo.
 
@@ -6,4 +6,4 @@ Web para descubrir tu temática de color para el regalo.
 2. Escribe tu código personal de 6 caracteres.
 3. Pulsa «Abrir mi regalo».
 
-Cada código se puede abrir 2 veces por dispositivo. ¡Haz captura y no se lo digas a nadie! 🤫
+Puedes consultarlo tantas veces como quieras. ¡No se lo digas a nadie! 🤫
