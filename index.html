@@ -18,7 +18,7 @@ body{background:radial-gradient(circle at 50% 0%,#24563f,var(--pino) 45%,var(--p
 @media (prefers-reduced-motion:reduce){.copo{display:none}}
 main{position:relative;z-index:1;width:100%;max-width:420px;text-align:center}
 @media (min-width:768px){main{max-width:480px}h1{font-size:4.2rem}.sub{font-size:1.1rem}.regalo{transform:scale(1.25);margin-bottom:2.6rem}.resultado{padding:34px 32px}.nombre{font-size:3.2rem}}
-@media (max-width:360px){input{font-size:1.25rem;letter-spacing:.2em;padding:14px}.nombre{font-size:2.2rem}.color{font-size:1.35rem}}
+@media (max-width:360px){input{font-size:1.25rem;letter-spacing:.2em;padding:14px}.nombre{font-size:2.2rem}.color{font-size:2.3rem}}
 @media (max-height:560px) and (orientation:landscape){body{align-items:flex-start}.regalo{transform:scale(.75);margin-bottom:.6rem}.sub{margin-bottom:1rem}}
 h1{font-family:"Mountains of Christmas",cursive;font-size:clamp(2.6rem,11vw,3.6rem);margin:0;color:var(--oro);line-height:1.05;text-shadow:0 3px 0 var(--pino2)}
 .sub{margin:.5rem 0 2rem;opacity:.85;line-height:1.5}
@@ -36,8 +36,8 @@ button:hover{background:#c9334a}
 .resultado{display:none;word-wrap:break-word;background:var(--nieve);color:var(--pino2);border-radius:18px;padding:26px 22px;border-top:10px solid var(--arandano)}
 .resultado p{margin:.3rem 0}
 .nombre{font-family:"Mountains of Christmas",cursive;font-size:2.6rem;color:var(--arandano);line-height:1.1;margin:.2rem 0 1rem!important}
-.color{display:inline-flex;align-items:center;gap:12px;font-size:1.6rem;font-weight:800;margin:.3rem 0 1rem}
-.muestra{width:38px;height:38px;border-radius:50%;border:3px solid var(--pino2)}
+.color{display:flex;flex-direction:column;align-items:center;gap:12px;font-family:"Mountains of Christmas",cursive;font-size:2.8rem;color:var(--arandano);margin:.6rem 0 1.2rem}
+.muestra{width:96px;height:96px;border-radius:50%;border:4px solid var(--oro);box-shadow:0 0 0 4px var(--pino2) inset}
 .aviso{font-size:.9rem;opacity:.75;line-height:1.45}
 </style>
 </head>
@@ -47,22 +47,20 @@ button:hover{background:#c9334a}
   <div class="regalo" id="regalo"><div class="caja"></div><div class="tapa"><span class="lazo">🎀</span></div></div>
   <h1>Amigo Invisible</h1>
   <section id="entrada">
-    <p class="sub">Escribe tu código personal para descubrir a quién le regalas y tu temática de color. Solo se puede abrir dos veces.</p>
+    <p class="sub">Escribe tu código personal para descubrir tu temática de color para el regalo. Solo se puede abrir dos veces.</p>
     <input id="codigo" maxlength="6" autocomplete="off" aria-label="Tu código" placeholder="······">
     <button id="btn">Abrir mi regalo</button>
     <div class="msg" id="msg" role="alert"></div>
   </section>
   <section class="resultado" id="res" aria-live="polite">
     <p id="hola"></p>
-    <p>Le regalas a</p>
-    <p class="nombre" id="quien"></p>
-    <p>Tu temática de color</p>
+    <p>Tu temática de color es</p>
     <div class="color"><span class="muestra" id="muestra"></span><span id="color"></span></div>
     <p class="aviso" id="aviso"></p>
   </section>
 </main>
 <script>
-const DATA=[{"s": "ff8574b66269e443", "k": "7a4f612c6ee33c541d75", "d": "rYfMKUzr1aYeRBX69no+E0f0G5B7kXBo9+aavsOfVdMH2TJ4w4y4Jg=="}, {"s": "e8145f9b906083c6", "k": "b1f025a428294516cdbb", "d": "dzY6hayKWNzbOlWVLYTyYYblMcIhQZVrcJ77A807jPQ5K50Vtp3dBXbXkA=="}, {"s": "07e49b1b13c41c6e", "k": "6a41c35ecf7e7941211c", "d": "2UN+EUGGnC2xG25ElPLPA8TPsvT3iBuZQvF4ft4dLKCg0wCapVTwvHreNQ=="}, {"s": "d76aba5f89439e19", "k": "cf9dfe26ce2c985a4127", "d": "fvxiIOYp+WuhFCoDEzB4valVQNdFVMwYXydm3GseURVwJXZwd+tQ"}, {"s": "17dc2f657fc4faf8", "k": "625e2f328d6dc2edddf7", "d": "RQMh6V/fXSEurW+BUMdbf03exILFHvYl6CUdPLLrJwDjJDOBvNUc9SpB"}, {"s": "5bda8e73ff279127", "k": "7047cc438ed9f6dacb71", "d": "mWHj/r2X0tu8p9H55cMpTnygeWVnx14bcy6SKuMULbO8D4LTjI59tCc="}, {"s": "610dedfc1bdafa81", "k": "2a1b14a7555d02b3ed1d", "d": "A9JGeq/wmZDwlOGWoTfEeo9oXkOyXDpSCBJrFcW7USMmCORTiQecoaTJBY7G"}, {"s": "5ac65c9c74370a2c", "k": "6e0d814ee95e52991c55", "d": "zJi+/P6tT7bjXTXp1Q8kCgsKw5WrhHQK3gerKUbSle1MC9elcsehVSGYPf305hM="}, {"s": "905c0d9981b5d483", "k": "bfb6964ee3a9bd62c47c", "d": "kpVcm5L23PTZKj7iDEenzcNgey1EJwBqfkrqVpE8T/6Azm9RXxa7GSI9WUqrRg=="}, {"s": "5e2beff8645bea35", "k": "bf3cfb342b9aa9247eff", "d": "BZzAAWpsezAiVa6OUmgTpHdgGyEXnPoKfVnYUMX2b94SIB9hwhluTDQLwg=="}];
+const DATA=[{"s": "171ee143c50d0b58", "k": "c9c5047865375b76cad5", "d": "vullYEgYJUl6OFT9KobNvbGEgPfJ0I0izfRmKg5r7Q=="}, {"s": "b235a5881ad0a3e8", "k": "b8e0a260276b810ad9d7", "d": "HnjMvxgQGTnE2w/j6y0PPrrEU3g7MGiit6SZ9JzfWeg="}, {"s": "ccd314622c7320dc", "k": "8705a1ed54fc954168c1", "d": "APPpQ6O/0foeUrv04p8g/9CH5+hmmtP9iKJiNahBYw=="}, {"s": "45af6530b5bb0e61", "k": "4a78794f112b0a2713f7", "d": "3C3CfgVhZ1ZmFds5K3Jh+7IMM701bZ4BV3NW"}, {"s": "2b1248d2e5b1dd66", "k": "2b4b2f76eec2efe191b2", "d": "WIqvYM6xuK/OCedkqdqBpaV+DuBWSVIDszrq"}, {"s": "8d44efc4782bbfb2", "k": "47c53998d828b5bfaf9b", "d": "p0WjevdWzGhSnRYYXi7fTIYExU4NIzZHyQu6Nw=="}, {"s": "c38894f1c99459ef", "k": "77e7d8521afa16d6619f", "d": "kLsJdVw/kigTxegC7+P7x1roUZwS6+CM69tejw=="}, {"s": "7b38842deea1291a", "k": "4cfbe049fbb270f94b07", "d": "YHTFIBOx0NhVSIWcgRyBwXI1g7fb1dYpVWcjmN0h"}, {"s": "1720fa5fa3342c9d", "k": "249d988dc57e816c7048", "d": "FEMu16qAVk4fLpDcc+AYUTEgPHavuXuGszGu"}, {"s": "c896d7b524d712f5", "k": "cca4b70d1ebc7db9beb3", "d": "lAl4hjxqLjMvb7PFi/RJP+bb3KO7us1jSQ=="}];
 const HEX={"Azul":"#2f6fde","Lila":"#a77bdb","Rosa":"#f07aaa","Amarillo":"#f5cf3a","Verde":"#3aa65a","Naranja":"#f2892e","Rojo":"#d63a3a","Marrón":"#8b5a3c","Blanco":"#ffffff"};
 async function sha(s){return new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))}
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
@@ -91,7 +89,6 @@ async function abrir(){
   $("aviso").textContent=vistas===1?"Te queda 1 vez más para volver a verlo en este dispositivo. Haz una captura por si acaso. ¡Y no se lo digas a nadie! 🤫":"Esta era tu última vez: el código ya no volverá a abrirse en este dispositivo. ¡Y no se lo digas a nadie! 🤫";
   const d=r.datos;
   $("hola").textContent="¡Hola, "+d.n+"! 🎄";
-  $("quien").textContent=d.r;
   $("color").textContent=d.c;
   $("muestra").style.background=HEX[d.c]||"#ccc";
   $("entrada").style.display="none";

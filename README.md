@@ -1,6 +1,6 @@
 # 🎄 Amigo Invisible
 
-Web para descubrir a quién le regalas y tu temática de color.
+Web para descubrir tu temática de color para el regalo.
 
 1. Entra en el enlace.
 2. Escribe tu código personal de 6 caracteres.
