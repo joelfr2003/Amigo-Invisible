@@ -3,62 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Monarchs, Secret Santa 2026 🎄</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<title>Monarchs Secret Santa 2026 🎄</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Great+Vibes&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--pino:#173d2c;--pino2:#0f2c1f;--arandano:#b3263a;--oro:#e0b04f;--nieve:#eef4f1;color-scheme:dark}
+:root{--noche:#0d2a2c;--pino:#14423a;--oro:#e8c170;--oro2:#b8862e;--arandano:#c0283f;--nieve:#f4f8f6;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
-html{-webkit-text-size-adjust:100%}
-body{background:radial-gradient(circle at 50% 0%,#24563f,var(--pino) 45%,var(--pino2));color:var(--nieve);font-family:Nunito,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow-x:hidden}
-#nieve{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.copo{position:absolute;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:caer linear infinite}
-@keyframes caer{to{transform:translateY(110vh) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.copo{display:none}}
-main{position:relative;z-index:1;width:100%;max-width:420px;text-align:center}
-@media (min-width:768px){main{max-width:480px}h1{font-size:4.2rem}.sub{font-size:1.1rem}.regalo{transform:scale(1.25);margin-bottom:2.6rem}.resultado{padding:34px 32px}.nombre{font-size:3.2rem}}
-@media (max-width:360px){input{font-size:1.25rem;letter-spacing:.2em;padding:14px}.nombre{font-size:2.2rem}.color{font-size:2.3rem}}
-@media (max-height:560px) and (orientation:landscape){body{align-items:flex-start}.regalo{transform:scale(.75);margin-bottom:.6rem}.sub{margin-bottom:1rem}}
-h1{font-family:"Mountains of Christmas",cursive;font-size:clamp(2.6rem,11vw,3.6rem);margin:0;color:var(--oro);line-height:1.05;text-shadow:0 3px 0 var(--pino2)}
-.lema{margin:.2rem 0 0;font-weight:800;font-size:1.15rem;color:var(--nieve);letter-spacing:.04em}
-.sub{margin:.8rem 0 2rem;opacity:.85;line-height:1.5}
-.regalo{width:120px;height:110px;margin:0 auto 1.8rem;position:relative}
-.caja{position:absolute;bottom:0;left:10px;width:100px;height:72px;background:var(--arandano);border-radius:6px}
-.tapa{position:absolute;top:18px;left:4px;width:112px;height:24px;background:#c9334a;border-radius:6px;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
-.caja::after,.tapa::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;margin-left:-8px;background:var(--oro)}
-.lazo{position:absolute;top:-14px;left:50%;margin-left:-22px;font-size:30px}
-.abierto .tapa{transform:translateY(-46px) rotate(-14deg)}
-input{width:100%;padding:16px;font:800 1.5rem Nunito,sans-serif;letter-spacing:.3em;text-align:center;text-transform:uppercase;border:3px solid var(--oro);border-radius:14px;background:var(--nieve);color:var(--pino2)}
-button{margin-top:14px;width:100%;padding:15px;font:800 1.1rem Nunito,sans-serif;border:0;border-radius:14px;background:var(--arandano);color:#fff;cursor:pointer}
-button:hover{background:#c9334a}
-:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.msg{min-height:1.4em;margin-top:12px;color:#ffd0d6;font-weight:700}
-.resultado{display:none;word-wrap:break-word;background:var(--nieve);color:var(--pino2);border-radius:18px;padding:26px 22px;border-top:10px solid var(--arandano)}
-.resultado p{margin:.3rem 0}
-.nombre{font-family:"Mountains of Christmas",cursive;font-size:2.6rem;color:var(--arandano);line-height:1.1;margin:.2rem 0 1rem!important}
-.color{display:flex;flex-direction:column;align-items:center;gap:12px;font-family:"Mountains of Christmas",cursive;font-size:2.8rem;color:var(--arandano);margin:.6rem 0 1.2rem}
-.muestra{width:96px;height:96px;border-radius:50%;border:4px solid var(--oro);box-shadow:0 0 0 4px var(--pino2) inset}
-.aviso{font-size:.9rem;opacity:.75;line-height:1.45}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% -10%,#2b6a5a 0%,var(--pino) 35%,var(--noche) 75%);color:var(--nieve);font-family:Nunito,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:max(70px,calc(env(safe-area-inset-top) + 60px)) max(16px,env(safe-area-inset-right)) max(90px,calc(env(safe-area-inset-bottom) + 80px)) max(16px,env(safe-area-inset-left));overflow-x:hidden}
+#fondo{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.copo{position:absolute;top:-20px;color:#fff;animation:caer linear infinite}
+@keyframes caer{to{transform:translate(30px,110vh) rotate(360deg)}}
+.luces{position:fixed;top:env(safe-area-inset-top,0);left:0;right:0;height:60px;z-index:2;pointer-events:none}
+.luces svg{width:100%;height:100%}
+.bombilla{animation:brillo 2.4s ease-in-out infinite}
+@keyframes brillo{50%{opacity:.35}}
+.colinas{position:fixed;left:0;right:0;bottom:0;height:90px;z-index:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.copo{display:none}.bombilla{animation:none}}
+main{position:relative;z-index:1;width:100%;max-width:440px;text-align:center}
+.corona{font-size:2.6rem;line-height:1;filter:drop-shadow(0 4px 10px rgba(232,193,112,.5))}
+h1{font-family:"Cinzel Decorative",serif;font-weight:900;font-size:clamp(2.4rem,11vw,3.6rem);margin:.2rem 0 0;letter-spacing:.02em;background:linear-gradient(180deg,#fff3cf,var(--oro) 45%,var(--oro2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.lema{font-family:"Great Vibes",cursive;font-size:clamp(2rem,8vw,2.6rem);margin:-.2rem 0 0;color:var(--nieve)}
+.acebo{margin:.6rem 0 0;font-size:1.3rem;letter-spacing:.4em}
+.tarjeta{margin-top:1.6rem;background:rgba(244,248,246,.97);color:var(--noche);border-radius:22px;padding:28px 22px 24px;border:2px solid var(--oro);box-shadow:0 0 0 6px rgba(232,193,112,.18),0 20px 50px rgba(0,0,0,.45)}
+.sub{margin:0 0 1.2rem;line-height:1.5}
+input{width:100%;padding:15px;font:800 1.5rem Nunito,sans-serif;letter-spacing:.3em;text-align:center;text-transform:uppercase;border:2px solid #c9d6d1;border-radius:14px;background:#fff;color:var(--noche)}
+input:focus{border-color:var(--arandano)}
+button{margin-top:12px;width:100%;padding:15px;font:800 1.1rem Nunito,sans-serif;border:0;border-radius:14px;background:linear-gradient(180deg,#d33a52,var(--arandano));color:#fff;cursor:pointer;box-shadow:0 4px 0 #8c1b2d}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #8c1b2d}
+:focus-visible{outline:3px solid var(--oro2);outline-offset:3px}
+.msg{min-height:1.3em;margin-top:10px;color:var(--arandano);font-weight:700}
+#res{display:none}
+.hola{font-size:1.15rem;font-weight:800;margin:0}
+.adorno{width:150px;height:190px;margin:.4rem auto .2rem;animation:balanceo 3.5s ease-in-out infinite;transform-origin:50% 0}
+@keyframes balanceo{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.nombrecolor{font-family:"Great Vibes",cursive;font-size:3.2rem;color:var(--arandano);margin:0;line-height:1.1}
+.aviso{font-size:.9rem;opacity:.75;line-height:1.45;margin:.8rem 0 0}
+.otro{background:none;color:var(--arandano);box-shadow:none;margin-top:6px;padding:10px;font-size:1rem;text-decoration:underline}
+@media (min-width:768px){main{max-width:500px}.tarjeta{padding:34px 34px 28px}.corona{font-size:3.2rem}}
+@media (max-width:360px){input{font-size:1.25rem;letter-spacing:.2em}}
 </style>
 </head>
 <body>
-<div id="nieve" aria-hidden="true"></div>
+<div id="fondo" aria-hidden="true"></div>
+<div class="luces" aria-hidden="true"><svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M0 8 Q125 48 250 8 Q375 48 500 8 Q625 48 750 8 Q875 48 1000 8" fill="none" stroke="#0a1f1a" stroke-width="3"/><g id="bombillas"></g></svg></div>
+<svg class="colinas" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q150 10 320 45 T650 40 T1000 35 V90 H0Z" fill="#e6eeeb" opacity=".5"/><path d="M0 70 Q200 35 420 65 T800 55 T1000 60 V90 H0Z" fill="#f4f8f6"/></svg>
 <main>
-  <div class="regalo" id="regalo"><div class="caja"></div><div class="tapa"><span class="lazo">🎀</span></div></div>
+  <div class="corona" aria-hidden="true">👑</div>
   <h1>Monarchs</h1>
   <p class="lema">Secret Santa 2026</p>
-  <section id="entrada">
-    <p class="sub">Escribe tu código personal para descubrir tu temática de color para el regalo. Puedes volver a abrirlo siempre que quieras.</p>
-    <input id="codigo" maxlength="6" autocomplete="off" aria-label="Tu código" placeholder="······">
-    <button id="btn">Abrir mi regalo</button>
-    <div class="msg" id="msg" role="alert"></div>
-  </section>
-  <section class="resultado" id="res" aria-live="polite">
-    <p id="hola"></p>
-    <p>Tu temática de color es</p>
-    <div class="color"><span class="muestra" id="muestra"></span><span id="color"></span></div>
-    <p class="aviso" id="aviso"></p>
+  <div class="acebo" aria-hidden="true">🎄✨🎁</div>
+  <section class="tarjeta">
+    <div id="entrada">
+      <p class="sub">Escribe tu código para descubrir la temática de color de tu regalo.</p>
+      <input id="codigo" maxlength="6" autocomplete="off" aria-label="Tu código" placeholder="······">
+      <button id="btn">Descubrir mi color</button>
+      <div class="msg" id="msg" role="alert"></div>
+    </div>
+    <div id="res" aria-live="polite">
+      <p class="hola" id="hola"></p>
+      <svg class="adorno" viewBox="0 0 150 190" aria-hidden="true">
+        <line x1="75" y1="0" x2="75" y2="34" stroke="#b8862e" stroke-width="2"/>
+        <rect x="60" y="30" width="30" height="18" rx="3" fill="#e8c170" stroke="#b8862e"/>
+        <circle id="bola" cx="75" cy="112" r="64" fill="#ccc" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+        <path d="M15 105 Q75 125 135 105" fill="none" stroke="#e8c170" stroke-width="5" opacity=".9"/>
+        <path d="M17 125 Q75 145 133 125" fill="none" stroke="#e8c170" stroke-width="3" opacity=".7"/>
+        <ellipse cx="52" cy="82" rx="16" ry="10" fill="#fff" opacity=".5" transform="rotate(-30 52 82)"/>
+      </svg>
+      <p>Tu temática de color es</p>
+      <p class="nombrecolor" id="color"></p>
+      <p class="aviso">Puedes volver a consultarlo siempre que quieras. ¡Y no se lo digas a nadie! 🤫</p>
+      <button class="otro" id="otro">Volver</button>
+    </div>
   </section>
 </main>
 <script>
@@ -72,7 +88,7 @@ async function desvelar(code){
     const ct=Uint8Array.from(atob(e.d),c=>c.charCodeAt(0));
     let ks=[],j=0;
     while(ks.length<ct.length)ks=ks.concat([...await sha(e.s+code+":"+j++)]);
-    return{id:e.k,datos:JSON.parse(new TextDecoder().decode(ct.map((x,i)=>x^ks[i])))};
+    return JSON.parse(new TextDecoder().decode(ct.map((x,i)=>x^ks[i])));
   }
   return null;
 }
@@ -81,20 +97,22 @@ async function abrir(){
   const code=$("codigo").value.trim().toUpperCase();
   $("msg").textContent="";
   if(code.length!==6){$("msg").textContent="El código tiene 6 caracteres.";return}
-  const r=await desvelar(code);
-  if(!r){$("msg").textContent="Ese código no existe. Revisa que esté bien escrito.";return}
-  $("aviso").textContent="Puedes volver a consultarlo cuando quieras con tu código. ¡Y no se lo digas a nadie! 🤫";
-  const d=r.datos;
+  const d=await desvelar(code);
+  if(!d){$("msg").textContent="Ese código no existe. Revisa que esté bien escrito.";return}
   $("hola").textContent="¡Hola, "+d.n+"! 🎄";
   $("color").textContent=d.c;
-  $("muestra").style.background=HEX[d.c]||"#ccc";
+  $("bola").setAttribute("fill",HEX[d.c]||"#ccc");
   $("entrada").style.display="none";
-  $("regalo").classList.add("abierto");
-  setTimeout(()=>{$("res").style.display="block";$("res").scrollIntoView({behavior:"smooth",block:"center"})},450);
+  $("res").style.display="block";
+  $("res").scrollIntoView({behavior:"smooth",block:"center"});
 }
 $("btn").onclick=abrir;
 $("codigo").addEventListener("keydown",e=>{if(e.key==="Enter")abrir()});
-for(let i=0;i<28;i++){const c=document.createElement("span");c.className="copo";c.textContent="❄";c.style.left=Math.random()*100+"vw";c.style.fontSize=(8+Math.random()*14)+"px";c.style.animationDuration=(7+Math.random()*9)+"s";c.style.animationDelay=(-Math.random()*15)+"s";$("nieve").appendChild(c)}
+$("otro").onclick=()=>{$("res").style.display="none";$("entrada").style.display="block";$("codigo").value="";$("codigo").focus()};
+const cols=["#ff4d5e","#ffd54a","#4ade80","#60a5fa","#f472b6"],g=$("bombillas");
+for(let i=0;i<21;i++){const x=25+i*47.5,t=(x%250)/250,y=8+80*t*(1-t),c=cols[i%5];
+ g.insertAdjacentHTML("beforeend",`<circle class="bombilla" cx="${x}" cy="${y+7}" r="7" fill="${c}" style="filter:drop-shadow(0 0 6px ${c});animation-delay:${-(i%4)*.6}s"/>`)}
+for(let i=0;i<34;i++){const c=document.createElement("span");c.className="copo";c.textContent=i%3?"•":"❄";c.style.left=Math.random()*100+"vw";c.style.fontSize=(6+Math.random()*12)+"px";c.style.opacity=.4+Math.random()*.5;c.style.animationDuration=(8+Math.random()*10)+"s";c.style.animationDelay=(-Math.random()*18)+"s";$("fondo").appendChild(c)}
 </script>
 </body>
 </html>
