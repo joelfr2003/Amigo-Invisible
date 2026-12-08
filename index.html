@@ -9,12 +9,17 @@
 <style>
 :root{--pino:#173d2c;--pino2:#0f2c1f;--arandano:#b3263a;--oro:#e0b04f;--nieve:#eef4f1;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:radial-gradient(circle at 50% 0%,#24563f,var(--pino) 45%,var(--pino2));color:var(--nieve);font-family:Nunito,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));overflow:hidden}
-.copo{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:caer linear infinite}
+html,body{margin:0;min-height:100%}
+html{-webkit-text-size-adjust:100%}
+body{background:radial-gradient(circle at 50% 0%,#24563f,var(--pino) 45%,var(--pino2));color:var(--nieve);font-family:Nunito,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow-x:hidden}
+#nieve{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.copo{position:absolute;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:caer linear infinite}
 @keyframes caer{to{transform:translateY(110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.copo{display:none}}
 main{position:relative;z-index:1;width:100%;max-width:420px;text-align:center}
+@media (min-width:768px){main{max-width:480px}h1{font-size:4.2rem}.sub{font-size:1.1rem}.regalo{transform:scale(1.25);margin-bottom:2.6rem}.resultado{padding:34px 32px}.nombre{font-size:3.2rem}}
+@media (max-width:360px){input{font-size:1.25rem;letter-spacing:.2em;padding:14px}.nombre{font-size:2.2rem}.color{font-size:1.35rem}}
+@media (max-height:560px) and (orientation:landscape){body{align-items:flex-start}.regalo{transform:scale(.75);margin-bottom:.6rem}.sub{margin-bottom:1rem}}
 h1{font-family:"Mountains of Christmas",cursive;font-size:clamp(2.6rem,11vw,3.6rem);margin:0;color:var(--oro);line-height:1.05;text-shadow:0 3px 0 var(--pino2)}
 .sub{margin:.5rem 0 2rem;opacity:.85;line-height:1.5}
 .regalo{width:120px;height:110px;margin:0 auto 1.8rem;position:relative}
@@ -28,7 +33,7 @@ button{margin-top:14px;width:100%;padding:15px;font:800 1.1rem Nunito,sans-serif
 button:hover{background:#c9334a}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .msg{min-height:1.4em;margin-top:12px;color:#ffd0d6;font-weight:700}
-.resultado{display:none;background:var(--nieve);color:var(--pino2);border-radius:18px;padding:26px 22px;border-top:10px solid var(--arandano)}
+.resultado{display:none;word-wrap:break-word;background:var(--nieve);color:var(--pino2);border-radius:18px;padding:26px 22px;border-top:10px solid var(--arandano)}
 .resultado p{margin:.3rem 0}
 .nombre{font-family:"Mountains of Christmas",cursive;font-size:2.6rem;color:var(--arandano);line-height:1.1;margin:.2rem 0 1rem!important}
 .color{display:inline-flex;align-items:center;gap:12px;font-size:1.6rem;font-weight:800;margin:.3rem 0 1rem}
@@ -37,6 +42,7 @@ button:hover{background:#c9334a}
 </style>
 </head>
 <body>
+<div id="nieve" aria-hidden="true"></div>
 <main>
   <div class="regalo" id="regalo"><div class="caja"></div><div class="tapa"><span class="lazo">🎀</span></div></div>
   <h1>Amigo Invisible</h1>
@@ -90,11 +96,11 @@ async function abrir(){
   $("muestra").style.background=HEX[d.c]||"#ccc";
   $("entrada").style.display="none";
   $("regalo").classList.add("abierto");
-  setTimeout(()=>{$("res").style.display="block"},450);
+  setTimeout(()=>{$("res").style.display="block";$("res").scrollIntoView({behavior:"smooth",block:"center"})},450);
 }
 $("btn").onclick=abrir;
 $("codigo").addEventListener("keydown",e=>{if(e.key==="Enter")abrir()});
-for(let i=0;i<28;i++){const c=document.createElement("span");c.className="copo";c.textContent="❄";c.style.left=Math.random()*100+"vw";c.style.fontSize=(8+Math.random()*14)+"px";c.style.animationDuration=(7+Math.random()*9)+"s";c.style.animationDelay=(-Math.random()*15)+"s";document.body.appendChild(c)}
+for(let i=0;i<28;i++){const c=document.createElement("span");c.className="copo";c.textContent="❄";c.style.left=Math.random()*100+"vw";c.style.fontSize=(8+Math.random()*14)+"px";c.style.animationDuration=(7+Math.random()*9)+"s";c.style.animationDelay=(-Math.random()*15)+"s";$("nieve").appendChild(c)}
 </script>
 </body>
 </html>
