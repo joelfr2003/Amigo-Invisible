@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amigo Invisible 🎄</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pino:#173d2c;--pino2:#0f2c1f;--arandano:#b3263a;--oro:#e0b04f;--nieve:#eef4f1;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 0%,#24563f,var(--pino) 45%,var(--pino2));color:var(--nieve);font-family:Nunito,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));overflow:hidden}
+.copo{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:caer linear infinite}
+@keyframes caer{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.copo{display:none}}
+main{position:relative;z-index:1;width:100%;max-width:420px;text-align:center}
+h1{font-family:"Mountains of Christmas",cursive;font-size:clamp(2.6rem,11vw,3.6rem);margin:0;color:var(--oro);line-height:1.05;text-shadow:0 3px 0 var(--pino2)}
+.sub{margin:.5rem 0 2rem;opacity:.85;line-height:1.5}
+.regalo{width:120px;height:110px;margin:0 auto 1.8rem;position:relative}
+.caja{position:absolute;bottom:0;left:10px;width:100px;height:72px;background:var(--arandano);border-radius:6px}
+.tapa{position:absolute;top:18px;left:4px;width:112px;height:24px;background:#c9334a;border-radius:6px;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.caja::after,.tapa::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;margin-left:-8px;background:var(--oro)}
+.lazo{position:absolute;top:-14px;left:50%;margin-left:-22px;font-size:30px}
+.abierto .tapa{transform:translateY(-46px) rotate(-14deg)}
+input{width:100%;padding:16px;font:800 1.5rem Nunito,sans-serif;letter-spacing:.3em;text-align:center;text-transform:uppercase;border:3px solid var(--oro);border-radius:14px;background:var(--nieve);color:var(--pino2)}
+button{margin-top:14px;width:100%;padding:15px;font:800 1.1rem Nunito,sans-serif;border:0;border-radius:14px;background:var(--arandano);color:#fff;cursor:pointer}
+button:hover{background:#c9334a}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.msg{min-height:1.4em;margin-top:12px;color:#ffd0d6;font-weight:700}
+.resultado{display:none;background:var(--nieve);color:var(--pino2);border-radius:18px;padding:26px 22px;border-top:10px solid var(--arandano)}
+.resultado p{margin:.3rem 0}
+.nombre{font-family:"Mountains of Christmas",cursive;font-size:2.6rem;color:var(--arandano);line-height:1.1;margin:.2rem 0 1rem!important}
+.color{display:inline-flex;align-items:center;gap:12px;font-size:1.6rem;font-weight:800;margin:.3rem 0 1rem}
+.muestra{width:38px;height:38px;border-radius:50%;border:3px solid var(--pino2)}
+.aviso{font-size:.9rem;opacity:.75;line-height:1.45}
+</style>
+</head>
+<body>
+<main>
+  <div class="regalo" id="regalo"><div class="caja"></div><div class="tapa"><span class="lazo">🎀</span></div></div>
+  <h1>Amigo Invisible</h1>
+  <section id="entrada">
+    <p class="sub">Escribe tu código personal para descubrir a quién le regalas y tu temática de color. Solo se puede abrir dos veces.</p>
+    <input id="codigo" maxlength="6" autocomplete="off" aria-label="Tu código" placeholder="······">
+    <button id="btn">Abrir mi regalo</button>
+    <div class="msg" id="msg" role="alert"></div>
+  </section>
+  <section class="resultado" id="res" aria-live="polite">
+    <p id="hola"></p>
+    <p>Le regalas a</p>
+    <p class="nombre" id="quien"></p>
+    <p>Tu temática de color</p>
+    <div class="color"><span class="muestra" id="muestra"></span><span id="color"></span></div>
+    <p class="aviso" id="aviso"></p>
+  </section>
+</main>
+<script>
+const DATA=[{"s": "ff8574b66269e443", "k": "7a4f612c6ee33c541d75", "d": "rYfMKUzr1aYeRBX69no+E0f0G5B7kXBo9+aavsOfVdMH2TJ4w4y4Jg=="}, {"s": "e8145f9b906083c6", "k": "b1f025a428294516cdbb", "d": "dzY6hayKWNzbOlWVLYTyYYblMcIhQZVrcJ77A807jPQ5K50Vtp3dBXbXkA=="}, {"s": "07e49b1b13c41c6e", "k": "6a41c35ecf7e7941211c", "d": "2UN+EUGGnC2xG25ElPLPA8TPsvT3iBuZQvF4ft4dLKCg0wCapVTwvHreNQ=="}, {"s": "d76aba5f89439e19", "k": "cf9dfe26ce2c985a4127", "d": "fvxiIOYp+WuhFCoDEzB4valVQNdFVMwYXydm3GseURVwJXZwd+tQ"}, {"s": "17dc2f657fc4faf8", "k": "625e2f328d6dc2edddf7", "d": "RQMh6V/fXSEurW+BUMdbf03exILFHvYl6CUdPLLrJwDjJDOBvNUc9SpB"}, {"s": "5bda8e73ff279127", "k": "7047cc438ed9f6dacb71", "d": "mWHj/r2X0tu8p9H55cMpTnygeWVnx14bcy6SKuMULbO8D4LTjI59tCc="}, {"s": "610dedfc1bdafa81", "k": "2a1b14a7555d02b3ed1d", "d": "A9JGeq/wmZDwlOGWoTfEeo9oXkOyXDpSCBJrFcW7USMmCORTiQecoaTJBY7G"}, {"s": "5ac65c9c74370a2c", "k": "6e0d814ee95e52991c55", "d": "zJi+/P6tT7bjXTXp1Q8kCgsKw5WrhHQK3gerKUbSle1MC9elcsehVSGYPf305hM="}, {"s": "905c0d9981b5d483", "k": "bfb6964ee3a9bd62c47c", "d": "kpVcm5L23PTZKj7iDEenzcNgey1EJwBqfkrqVpE8T/6Azm9RXxa7GSI9WUqrRg=="}, {"s": "5e2beff8645bea35", "k": "bf3cfb342b9aa9247eff", "d": "BZzAAWpsezAiVa6OUmgTpHdgGyEXnPoKfVnYUMX2b94SIB9hwhluTDQLwg=="}];
+const HEX={"Azul":"#2f6fde","Lila":"#a77bdb","Rosa":"#f07aaa","Amarillo":"#f5cf3a","Verde":"#3aa65a","Naranja":"#f2892e","Rojo":"#d63a3a","Marrón":"#8b5a3c","Blanco":"#ffffff"};
+async function sha(s){return new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))}
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+async function desvelar(code){
+  for(const e of DATA){
+    if(hex(await sha("chk:"+e.s+code)).slice(0,20)!==e.k)continue;
+    const ct=Uint8Array.from(atob(e.d),c=>c.charCodeAt(0));
+    let ks=[],j=0;
+    while(ks.length<ct.length)ks=ks.concat([...await sha(e.s+code+":"+j++)]);
+    return{id:e.k,datos:JSON.parse(new TextDecoder().decode(ct.map((x,i)=>x^ks[i])))};
+  }
+  return null;
+}
+const $=id=>document.getElementById(id);
+async function abrir(){
+  const code=$("codigo").value.trim().toUpperCase();
+  $("msg").textContent="";
+  if(code.length!==6){$("msg").textContent="El código tiene 6 caracteres.";return}
+  const r=await desvelar(code);
+  if(!r){$("msg").textContent="Ese código no existe. Revisa que esté bien escrito.";return}
+  let vistas=0;
+  try{vistas=parseInt(localStorage.getItem("ai2026_"+r.id)||"0",10)||0}catch(e){}
+  if(vistas>=2){$("msg").textContent="Este código ya se ha abierto las dos veces en este dispositivo.";return}
+  vistas++;
+  try{localStorage.setItem("ai2026_"+r.id,String(vistas))}catch(e){}
+  $("aviso").textContent=vistas===1?"Te queda 1 vez más para volver a verlo en este dispositivo. Haz una captura por si acaso. ¡Y no se lo digas a nadie! 🤫":"Esta era tu última vez: el código ya no volverá a abrirse en este dispositivo. ¡Y no se lo digas a nadie! 🤫";
+  const d=r.datos;
+  $("hola").textContent="¡Hola, "+d.n+"! 🎄";
+  $("quien").textContent=d.r;
+  $("color").textContent=d.c;
+  $("muestra").style.background=HEX[d.c]||"#ccc";
+  $("entrada").style.display="none";
+  $("regalo").classList.add("abierto");
+  setTimeout(()=>{$("res").style.display="block"},450);
+}
+$("btn").onclick=abrir;
+$("codigo").addEventListener("keydown",e=>{if(e.key==="Enter")abrir()});
+for(let i=0;i<28;i++){const c=document.createElement("span");c.className="copo";c.textContent="❄";c.style.left=Math.random()*100+"vw";c.style.fontSize=(8+Math.random()*14)+"px";c.style.animationDuration=(7+Math.random()*9)+"s";c.style.animationDelay=(-Math.random()*15)+"s";document.body.appendChild(c)}
+</script>
+</body>
+</html>
